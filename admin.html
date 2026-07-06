@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administration - O'délices</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body class="admin-body">
+    <header class="admin-header">
+      <a class="brand" href="#">
+        <img class="brand-logo" src="assets/logo-odelices.jpeg" alt="Logo O'délices">
+        <span>O'délices — Administration</span>
+      </a>
+      <div id="adminSessionBar" class="admin-session-bar" hidden>
+        <span id="adminEmail"></span>
+        <button id="adminLogoutButton" type="button" class="secondary-action">Se déconnecter</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section id="loginScreen" class="admin-login-screen">
+        <div class="admin-login-card">
+          <h1>Espace administrateur</h1>
+          <p>Connectez-vous avec l'un des deux comptes Google autorisés pour gérer le menu, le stock et les commandes.</p>
+          <div id="googleSignInButton"></div>
+          <p id="loginError" class="admin-error" hidden></p>
+          <p id="configWarning" class="admin-error" hidden>
+            La connexion Google n'est pas encore configurée sur le serveur (GOOGLE_CLIENT_ID manquant dans data/admin-config.json).
+          </p>
+        </div>
+      </section>
+
+      <section id="adminScreen" class="admin-screen" hidden>
+        <div class="admin-toolbar">
+          <h1>Gestion du menu</h1>
+          <button id="addProductButton" type="button" class="primary-action">+ Ajouter un produit</button>
+        </div>
+
+        <div class="admin-filters">
+          <input id="adminSearch" type="search" placeholder="Rechercher un produit...">
+          <select id="adminCategoryFilter">
+            <option value="all">Toutes les catégories</option>
+          </select>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Nom</th>
+                <th>Catégorie</th>
+                <th>Prix</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div id="productModal" class="admin-modal" hidden>
+      <div class="admin-modal-card">
+        <h2 id="productModalTitle">Ajouter un produit</h2>
+        <form id="productForm">
+          <input type="hidden" id="productId">
+          <label>Nom<input id="productName" type="text" required></label>
+          <label>Catégorie<input id="productCategory" type="text" required placeholder="pizza, burger, drink..."></label>
+          <label>Description<textarea id="productDescription" rows="2"></textarea></label>
+          <label>Prix (€)<input id="productPrice" type="number" step="0.01" min="0" required></label>
+          <label>Libellé de prix affiché<input id="productPriceLabel" type="text" placeholder="ex: 9,00€"></label>
+          <label>Image (chemin dans assets/ ou URL)<input id="productImage" type="text" placeholder="assets/mon-produit.png"></label>
+          <label class="admin-checkbox"><input id="productNonOrderable" type="checkbox"> Non commandable en ligne (prix sur place)</label>
+          <div class="admin-modal-actions">
+            <button type="button" id="productCancelButton" class="secondary-action">Annuler</button>
+            <button type="submit" class="primary-action">Enregistrer</button>
+          </div>
+          <p id="productFormError" class="admin-error" hidden></p>
+        </form>
+      </div>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

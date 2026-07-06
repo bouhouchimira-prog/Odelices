@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>O'délices - Fast food Paris 19</title>
+    <meta name="description" content="O'délices, fast food au 15 - 17 Rue Henri Ribière, 75019 Paris. Commandez pizzas, burgers, sandwichs, kebabs et menus à emporter.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Lobster&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=1782000700">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#accueil" aria-label="Accueil O'délices">
+        <img class="brand-logo" src="assets/logo-odelices.jpeg" alt="Logo O'délices">
+        <span>O'délices</span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#livraison">Uber Eats & Deliveroo</a>
+        <a href="#espace">Espace client</a>
+      </nav>
+      <a class="header-order" href="#commande">Commander</a>
+    </header>
+
+    <main>
+      <section id="accueil" class="hero">
+        <div class="hero-media" aria-hidden="true">
+          <img src="assets/cover-fastfood.jpg" alt="">
+        </div>
+        <div class="hero-top-bar">
+          <div class="halal-badge" aria-label="100% Halal">
+            <div class="halal-badge-seal"><span>HALAL</span></div>
+            <div class="halal-badge-ribbon">100% Halal</div>
+          </div>
+        </div>
+        <p class="hero-promo">
+          <span aria-hidden="true">&#127829;</span>
+          <span class="promo-buy">Une pizza achetée</span>
+          <span class="promo-eq">=</span>
+          <span class="promo-free">Une pizza offerte</span>
+          <span aria-hidden="true">&#127829;</span>
+        </p>
+        <div class="hero-title-block">
+          <h1>O'délices</h1>
+          <p class="hero-copy">Une adresse généreuse où l’on se sent comme à la maison</p>
+        </div>
+        <div class="hero-content">
+          <div class="hero-actions">
+            <a class="primary-action" href="tel:+33980274551"><span aria-hidden="true">&#128222;</span> Appelez</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="contact-bar" aria-label="Contact et horaires">
+        <a class="hero-pill" href="https://www.google.com/maps/search/?api=1&query=15+-+17+Rue+Henri+Ribi%C3%A8re%2C+75019+Paris" target="_blank" rel="noopener"><span aria-hidden="true">&#128205;</span> 15 - 17 Rue Henri Ribière, 75019 Paris</a>
+        <span class="hero-pill">Ouvert 7J/7 · 11h00 - 00h00</span>
+      </div>
+
+      <section id="menu" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Menu</p>
+          <p class="menu-note">Tailles pizzas : Junior, Sénior, Familiale</p>
+        </div>
+        <div class="menu-tabs" role="tablist" aria-label="Catégories du menu">
+          <button class="tab-button active" type="button" data-category="all">Tout</button>
+          <button class="tab-button" type="button" data-category="pizza">Pizzas</button>
+          <button class="tab-button" type="button" data-category="burger">Burgers</button>
+          <button class="tab-button" type="button" data-category="tacos">Tacos</button>
+          <button class="tab-button" type="button" data-category="sandwich">Sandwichs</button>
+          <button class="tab-button" type="button" data-category="plate">Assiettes</button>
+          <button class="tab-button" type="button" data-category="special">Spécialités</button>
+          <button class="tab-button" type="button" data-category="crepe">Crêpes</button>
+          <button class="tab-button" type="button" data-category="chapati">Chapati</button>
+          <button class="tab-button" type="button" data-category="duo">Duo's</button>
+          <button class="tab-button" type="button" data-category="panini">Paninis</button>
+          <button class="tab-button" type="button" data-category="texmex">Tex Mex</button>
+          <button class="tab-button" type="button" data-category="kid">Menu enfant</button>
+          <button class="tab-button" type="button" data-category="dessert">Desserts</button>
+          <button class="tab-button" type="button" data-category="drink">Boissons</button>
+        </div>
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+      </section>
+
+      <section id="commande" class="section order-section">
+        <div class="section-heading">
+          <h2 class="heading-compact">Pr&eacute;parez votre commande</h2>
+        </div>
+        <div class="order-layout">
+          <div class="order-menu">
+            <div class="order-builder"><nav id="orderCategoryList" class="order-category-list" aria-label="Spécialités à commander"></nav><div id="orderItems" class="order-items"></div></div>
+          </div>
+
+          <form id="orderForm" class="order-form">
+            <h3>Votre commande</h3>
+            <div id="cartList" class="cart-list empty">Votre panier est vide.</div>
+            <div class="cart-total">
+              <span>Total</span>
+              <strong id="cartTotal">0,00 €</strong>
+            </div>
+
+            <label>
+              Nom complet
+              <input id="customerName" name="customerName" type="text" autocomplete="name" required>
+            </label>
+            <label>
+              Téléphone
+              <input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel" required>
+            </label>
+            <label>
+              Heure de passage
+              <input id="pickupTime" name="pickupTime" type="time" required>
+            </label>
+            <label>
+              Notes
+              <textarea id="orderNotes" name="orderNotes" rows="3" placeholder="Sauce, cuisson, boisson, allergie..."></textarea>
+            </label>
+            <button class="primary-action full" type="submit">Valider la commande</button>
+            <div id="paymentChoice" class="payment-choice" hidden>
+              <h4>Choisir le paiement</h4>
+              <button id="payCounterButton" class="secondary-action dark full" type="button">Payer au comptoir</button>
+              <button id="payOnlineButton" class="primary-action full" type="button">Payer en ligne sécurisé</button>
+              <p class="secure-payment-note">Carte bancaire ou carte restaurant via Stripe Checkout.</p>
+            </div>
+            <p id="orderMessage" class="form-message" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="livraison" class="delivery-band">
+        <div>
+          <p class="eyebrow">Livraison</p>
+          <h2>Disponible aussi sur Uber Eats et Deliveroo</h2>
+          <p>Les clients peuvent commander directement depuis les plateformes partenaires ou choisir le retrait via ce site.</p>
+        </div>
+        <div class="delivery-actions">
+          <a href="https://www.ubereats.com/fr" target="_blank" rel="noreferrer">Uber Eats</a>
+          <a href="https://deliveroo.fr" target="_blank" rel="noreferrer">Deliveroo</a>
+        </div>
+      </section>
+
+      <section id="espace" class="section customer-section">
+        <div class="section-heading">
+          <p class="eyebrow">Espace perso</p>
+          <h2>Inscription client</h2>
+        </div>
+        <div class="customer-layout">
+          <form id="signupForm" class="customer-form">
+            <label>
+              Nom
+              <input id="signupName" type="text" autocomplete="name" required>
+            </label>
+            <label>
+              Email
+              <input id="signupEmail" type="email" autocomplete="email" required>
+            </label>
+            <label>
+              Téléphone
+              <input id="signupPhone" type="tel" autocomplete="tel" required>
+            </label>
+            <button class="secondary-action dark" type="submit">Créer mon espace</button>
+            <p id="signupMessage" class="form-message" role="status"></p>
+          </form>
+          <div class="profile-panel">
+            <h3>Profil enregistré</h3>
+            <div id="profileSummary" class="profile-summary">Aucun client inscrit pour le moment.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section admin-section" aria-labelledby="adminTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Gestion interne</p>
+          <h2 id="adminTitle">Suivi des commandes</h2>
+        </div>
+        <div class="admin-summary">
+          <div>
+            <span>Commandes validées</span>
+            <strong id="completedTotal">0,00 €</strong>
+          </div>
+          <div>
+            <span>Clients absents</span>
+            <strong id="absentTotal">0,00 €</strong>
+          </div>
+          <div>
+            <span>Total encaissable</span>
+            <strong id="netTotal">0,00 €</strong>
+          </div>
+        </div>
+        <div id="ordersTable" class="orders-table"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <strong>O'délices</strong>
+      <a class="maps-link footer-map" href="https://www.google.com/maps/dir/?api=1&destination=15%20-%2017%20Rue%20Henri%20Ribi%C3%A8re%2C%2075019%20Paris%2C%20France" target="_blank" rel="noreferrer">15 - 17 Rue Henri Ribière, 75019 Paris, France</a>
+      <span>Pizzas · Burgers · Sandwichs · Kebabs</span>
+    </footer>
+
+
+    <div id="itemModal" class="item-modal" hidden>
+      <div class="item-modal-backdrop" data-close-detail></div>
+      <article class="item-modal-card" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+        <button class="modal-close" type="button" data-close-detail aria-label="Fermer">×</button>
+        <img id="itemModalImage" src="" alt="">
+        <div class="item-modal-content">
+          <p id="itemModalCategory" class="eyebrow"></p>
+          <h2 id="itemModalTitle"></h2>
+          <p id="itemModalDescription"></p>
+          <strong id="itemModalPrice" class="item-modal-price"></strong>
+          <div id="menuChoice" class="menu-choice" hidden>
+            <strong>Choisir</strong>
+            <div class="menu-options" role="group" aria-label="Choix seul ou menu">
+              <label class="menu-option">
+                <input type="radio" name="itemMenuChoice" value="single" checked>
+                <span id="choiceSingleLabel">Seul</span>
+              </label>
+              <label class="menu-option">
+                <input type="radio" name="itemMenuChoice" value="menu">
+                <span id="choiceMenuLabel">Menu</span>
+              </label>
+            </div>
+          </div>
+          <div id="pizzaChoice" class="menu-choice" hidden>
+            <strong>Choisir une taille</strong>
+            <div id="pizzaChoiceOptions" class="menu-options" role="group" aria-label="Choix de la taille"></div>
+          </div>
+          <div id="sauceChoice" class="sauce-choice" hidden>
+            <strong>Sauces offertes</strong>
+            <div id="itemSauceSelect" class="sauce-options" aria-label="Sauces offertes"></div>
+          </div>
+          <div class="item-note-field">
+            <label for="itemNote">Un message pour le vendeur ? (optionnel)</label>
+            <textarea id="itemNote" rows="2" placeholder="Ex : sans oignons, bien cuit..."></textarea>
+          </div>
+          <div class="item-quantity">
+            <span>Quantité</span>
+            <div class="item-quantity-controls">
+              <button id="itemQtyMinus" type="button" class="quantity-button" aria-label="Diminuer la quantité">-</button>
+              <strong id="itemQtyValue">1</strong>
+              <button id="itemQtyPlus" type="button" class="quantity-button" aria-label="Augmenter la quantité">+</button>
+            </div>
+          </div>
+          <button id="itemModalAdd" class="primary-action full" type="button">Ajouter à la commande</button>
+          <button id="itemModalNext" class="secondary-action full" type="button">Voir ma commande</button>
+        </div>
+      </article>
+    </div>    <script src="script.js?v=1782000700"></script>
+  </body>
+</html>
+
+
+
+
